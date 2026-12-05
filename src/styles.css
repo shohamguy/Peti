@@ -626,7 +626,8 @@ p {
   z-index: 1;
   line-height: 0;
 }
-.peti-poodle {
+.peti-poodle,
+.peti-poodle img {
   display: block;
   user-select: none;
   -webkit-user-drag: none;

@@ -65,3 +65,22 @@ Not checked: playback on a real phone; how the loop feels in motion (owner's cal
 - Artifact build inlines the images into the JS (`assetsInlineLimit`), since only the JS is shipped there.
 - Checked: `npm run build` passes; the service worker precaches both images; welcome screen photographed
   at phone (light, dark) and tablet: `sheets/app/`. Not checked: a real phone; the artifact build.
+
+### 60 fps (approved "מאשר, אל תפגע באיכות", Topaz Apollo, ceiling $0.45; used about $0.30)
+1. Cut out all 96 frames of the 24 fps clip (birefnet-general, one frame per process).
+2. `reference/idle-matte-24fps.mp4`: the alpha of those frames placed back on the full 1280x720 frame, lossless H.264.
+3. `topaz/interpolate/video` (Apollo, target_fps 60) on the original clip → `tests/idle-60fps-rgb/video.mp4`
+   and on the matte → `tests/idle-60fps-matte/video.mp4`. Both 238 frames (36 s and 25 s to make).
+4. Crop 480x580 at (382,90) from both, matte luma → alpha (below 10 → 0, above 245 → 255).
+5. Loop seam: last frame differed from the first by 3.9 (normal step 0.5–1); the last 12 frames are blended
+   progressively into frame 1 → seam 0.45.
+6. Animated AVIF, 360x435, 60 fps, libaom crf 18 with an alpha plane: `final/peti-idle-60fps.avif`, 577 KB.
+   Animated WebP of the same frames was 4.3–7.1 MB, so it was not used.
+Checked: in-between frames round the tail (`sheets/idle-60fps-tail-check.png`): no doubling or smear;
+cut-out on dark and light (`sheets/idle-60fps-cutout-board.png`); AVIF next to the PNG source in Chromium
+(`sheets/idle-60fps-avif-vs-source.png`): no visible loss, it animates, alpha kept; in the app the browser
+picks the AVIF (`sheets/app/welcome-60fps-phone*.png`), no console errors.
+The 238 frames (82 MB) are not committed: steps 4–6 remake them from the two Topaz clips.
+Not checked: Safari / a real iPhone (AVIF animation needs iOS 16+; older gets the 12 fps WebP).
+
+App: `Mascot` (peti) now serves `<picture>`: AVIF 60 fps, fallback WebP 12 fps, still WebP for reduced motion.

@@ -3,15 +3,27 @@ import { useEffect, useRef, useState } from "react";
 import { COATS } from "../lib/data";
 import { fx, reducedMotion } from "../lib/fx";
 import type { CoatId, Mood, Pattern } from "../lib/types";
+import petiIdle60 from "../assets/peti/peti-idle-60fps.avif";
 import petiIdle from "../assets/peti/peti-idle.webp";
 import petiStill from "../assets/peti/peti-still.webp";
 
 const OUT = "#1D1B33";
 
-/** הקמע של Peti: פודל ננסי מונפש (לופ WebP שקוף, 4 שניות). מקור: creative/2026-12-05-peti-mascot */
+/**
+ * הקמע של Peti: פודל ננסי מונפש, לופ שקוף של 4 שניות.
+ * AVIF ב-60 פריימים לשנייה; דפדפן שלא מנגן AVIF מונפש (iOS לפני 16) מקבל WebP ב-12.
+ * מקור: creative/2026-12-05-peti-mascot
+ */
 function PetiPoodle({ size }: { size: number }) {
   const w = Math.round(size * 1.05);
-  return <img className="peti-poodle" src={reducedMotion() ? petiStill : petiIdle} width={w} height={Math.round((w * 362) / 300)} alt="" draggable={false} />;
+  const h = Math.round((w * 435) / 360);
+  if (reducedMotion()) return <img className="peti-poodle" src={petiStill} width={w} height={h} alt="" draggable={false} />;
+  return (
+    <picture className="peti-poodle">
+      <source type="image/avif" srcSet={petiIdle60} />
+      <img src={petiIdle} width={w} height={h} alt="" draggable={false} />
+    </picture>
+  );
 }
 
 interface Props {
