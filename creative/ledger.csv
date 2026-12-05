@@ -1,0 +1,5 @@
+time_utc,round,what,estimate,cap,unit,status,request_id,seconds,saved_to,response_url,approval
+2026-12-05 17:50,mascot-wide,fal-ai/nano-banana-2/edit,0.08,0.4,usd,done,01a24753-c915-7573-a3ba-89d66247cbc1,12,2026-12-05-peti-mascot/tests/A-3d-sitting,https://queue.fal.run/fal-ai/nano-banana-2/requests/01a24753-c915-7573-a3ba-89d66247cbc1,מאשר
+2026-12-05 17:50,mascot-wide,fal-ai/nano-banana-2/edit,0.08,0.4,usd,done,01a24753-fbd3-7f01-8fb1-4f93f439fc15,10,2026-12-05-peti-mascot/tests/B-3d-standing,https://queue.fal.run/fal-ai/nano-banana-2/requests/01a24753-fbd3-7f01-8fb1-4f93f439fc15,מאשר
+2026-12-05 17:50,mascot-wide,fal-ai/nano-banana-2/edit,0.08,0.4,usd,done,01a24754-26ea-7692-8eee-cd5bd404da45,12,2026-12-05-peti-mascot/tests/C-2d-sticker,https://queue.fal.run/fal-ai/nano-banana-2/requests/01a24754-26ea-7692-8eee-cd5bd404da45,מאשר
+2026-12-05 17:50,mascot-wide,fal-ai/nano-banana-2/edit,0.08,0.4,usd,done,01a24754-598b-7b73-b97b-d8966d471110,10,2026-12-05-peti-mascot/tests/D-chibi-icon,https://queue.fal.run/fal-ai/nano-banana-2/requests/01a24754-598b-7b73-b97b-d8966d471110,מאשר
