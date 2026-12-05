@@ -44,3 +44,14 @@ unchanged. No text." Negative: "camera movement, zoom, text, extra animals, back
 Result `tests/clip-idle-veo-1/video.mp4` (51 s to make, about $0.12). Board `sheets/clip-idle-veo-1-frames.png`:
 identity holds, blink + head tilt + tail wag, returns to the start pose.
 Cut-out: isnet left a grey fringe and a ghost round the moving tail; birefnet-general (edge pulled in 1 px) is clean.
+
+### Idle loop — transparent (free)
+Frames: clip at 12 fps, cropped 640x640 round the dog, cut out one frame per process with rembg `birefnet-general`
+(edge pulled in 1 px). A single process for all frames ran out of memory (14 GB) on the 2nd frame.
+- `final/peti-idle-320.webp` — animated WebP with alpha, 320 px, 12 fps, 4 s loop, 650 KB. **Use this in the app** (Android, iOS Safari, browsers).
+- `final/peti-idle.webp` — same at 400 px, 1.1 MB.
+- `final/peti-idle.webm` — VP9 with alpha, 400 px (Chrome/Firefox only, not Safari/iOS).
+- `final/frames-idle/` — the 48 cut-out PNG frames (source).
+- `final/preview.html` — the loop on dark, light and orange.
+Checked: `sheets/idle-cutout-board.png` (7 frames on dark and light: no grey fringe, tail kept), `sheets/idle-preview-check.png` (Chromium renders the alpha).
+Not checked: playback on a real phone; how the loop feels in motion (owner's call).
