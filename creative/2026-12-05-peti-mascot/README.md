@@ -32,3 +32,15 @@ in frame, centered, soft even studio lighting. No text, no logos, no props, no o
 - D `tests/D-chibi-icon`: "Restyle as a simplified, rounder mascot with a bigger head, smaller body and smooth simplified curls, soft 3D, suitable for an app icon. Sitting, facing the camera."
 Board: `sheets/round1-wide.png`. Spent about $0.32 of $0.40 (see `../ledger.csv`).
 Checked at full size: identity kept in all four (coat, eyes, collar, bell); no text or stray marks; clean backgrounds.
+
+## Motion
+Master: style A (`tests/A-3d-sitting/images.0.png`), widened to 16:9 with its own edge colour → `reference/master-A-16x9.jpg`.
+
+### Idle loop clip (approved "מאשר", option א, ceiling $0.36)
+Model `fal-ai/veo3.1/lite/first-last-frame-to-video`, 4s, 720p, 16:9, no audio; first and last frame = `reference/master-A-16x9.jpg`.
+Prompt: "The puppy sits in place, breathing gently, wagging its tail happily, blinking once and tilting its head slightly,
+then returns to the exact starting pose. Locked-off static camera, no camera movement, no zoom. Plain studio background stays
+unchanged. No text." Negative: "camera movement, zoom, text, extra animals, background change".
+Result `tests/clip-idle-veo-1/video.mp4` (51 s to make, about $0.12). Board `sheets/clip-idle-veo-1-frames.png`:
+identity holds, blink + head tilt + tail wag, returns to the start pose.
+Cut-out: isnet left a grey fringe and a ghost round the moving tail; birefnet-general (edge pulled in 1 px) is clean.
