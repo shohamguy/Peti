@@ -94,7 +94,7 @@ export default function Onboarding({ mode, onDone }: { mode: "first" | "add"; on
                 <motion.div className="ob-logo" initial={{ scale: 0.6, rotate: -8 }} animate={{ scale: 1, rotate: 0 }} transition={{ type: "spring", stiffness: 260, damping: 12 }}>
                   <Paw size={26} /> Peti
                 </motion.div>
-                <Mascot coat="golden" pattern="patch" mood="happy" size={210} interactive label="ליטוף" />
+                <Mascot peti coat="golden" pattern="patch" mood="happy" size={210} interactive label="ליטוף את Peti" />
               </div>
               <h1 className="ob-title">היומן המונפש של הכלב שלכם</h1>
               <p className="ob-sub">טיולים, ארוחות, גדילה, חיסונים וטריקים. כל יום מסמנים, צוברים נקודות, והכלב שלכם שמח איתכם על המסך.</p>

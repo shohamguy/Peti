@@ -30,7 +30,7 @@ function Splash() {
       <div className="splash-logo">
         <Paw size={28} /> Peti
       </div>
-      <Mascot coat="golden" pattern="patch" mood="happy" size={150} />
+      <Mascot peti coat="golden" pattern="patch" mood="happy" size={150} />
       <div className="splash-dots" aria-hidden="true">
         <span />
         <span />
@@ -43,7 +43,7 @@ function Splash() {
 function LoadError() {
   return (
     <div className="splash">
-      <Mascot coat="golden" pattern="patch" mood="bored" size={150} />
+      <Mascot peti coat="golden" pattern="patch" mood="bored" size={150} />
       <h1 className="ob-title">לא הצלחנו להגיע לנתונים השמורים</h1>
       <p className="ob-sub">כנראה בעיית חיבור. הנתונים שלכם לא נמחקו.</p>
       <div className="ob-actions">

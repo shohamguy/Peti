@@ -3,10 +3,20 @@ import { useEffect, useRef, useState } from "react";
 import { COATS } from "../lib/data";
 import { fx, reducedMotion } from "../lib/fx";
 import type { CoatId, Mood, Pattern } from "../lib/types";
+import petiIdle from "../assets/peti/peti-idle.webp";
+import petiStill from "../assets/peti/peti-still.webp";
 
 const OUT = "#1D1B33";
 
+/** הקמע של Peti: פודל ננסי מונפש (לופ WebP שקוף, 4 שניות). מקור: creative/2026-12-05-peti-mascot */
+function PetiPoodle({ size }: { size: number }) {
+  const w = Math.round(size * 1.05);
+  return <img className="peti-poodle" src={reducedMotion() ? petiStill : petiIdle} width={w} height={Math.round((w * 362) / 300)} alt="" draggable={false} />;
+}
+
 interface Props {
+  /** במקום הכלב המצויר: הקמע של Peti (הפודל) */
+  peti?: boolean;
   coat: CoatId;
   pattern: Pattern;
   mood?: Mood;
@@ -20,7 +30,7 @@ interface Props {
 type Heart = { id: number; x: number; e: string };
 
 /** הכלב המצויר של Peti: מכשכש, ממצמץ, מטה ראש וקופץ כשמלטפים אותו */
-export default function Mascot({ coat, pattern, mood = "calm", size = 180, interactive = false, onPet, label }: Props) {
+export default function Mascot({ peti = false, coat, pattern, mood = "calm", size = 180, interactive = false, onPet, label }: Props) {
   const c = COATS[coat];
   const body = useAnimationControls();
   const shadow = useAnimationControls();
@@ -174,7 +184,7 @@ export default function Mascot({ coat, pattern, mood = "calm", size = 180, inter
     <>
       <motion.div className="mascot-shadow" animate={shadow} style={{ width: size * 0.62 }} />
       <motion.div className="mascot-body" animate={body} style={{ transformOrigin: "50% 100%" }}>
-        {svg}
+        {peti ? <PetiPoodle size={size} /> : svg}
       </motion.div>
       {hearts.map((h) => (
         <span key={h.id} className="heart" style={{ insetInlineStart: `${h.x}%` }} aria-hidden="true">

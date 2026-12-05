@@ -55,3 +55,13 @@ Frames: clip at 12 fps, cropped 640x640 round the dog, cut out one frame per pro
 - `final/preview.html` — the loop on dark, light and orange.
 Checked: `sheets/idle-cutout-board.png` (7 frames on dark and light: no grey fringe, tail kept), `sheets/idle-preview-check.png` (Chromium renders the alpha).
 Not checked: playback on a real phone; how the loop feels in motion (owner's call).
+
+## In the app (PWA)
+- `src/assets/peti/peti-idle.webp` (300x362, 12 fps, 4 s loop, 650 KB; cropped to the dog across all frames) and
+  `peti-still.webp` (first frame, shown when the system asks for reduced motion).
+- `Mascot` takes a `peti` prop: the poodle replaces the drawn dog, keeping the tap-to-jump and hearts.
+  Used on the splash, the load-error screen and onboarding step 0 (welcome). The user's own dog
+  (home, coat/pattern picker) stays the drawn dog, because its coat colour is the user's choice.
+- Artifact build inlines the images into the JS (`assetsInlineLimit`), since only the JS is shipped there.
+- Checked: `npm run build` passes; the service worker precaches both images; welcome screen photographed
+  at phone (light, dark) and tablet: `sheets/app/`. Not checked: a real phone; the artifact build.

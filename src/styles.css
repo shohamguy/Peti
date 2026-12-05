@@ -626,6 +626,12 @@ p {
   z-index: 1;
   line-height: 0;
 }
+.peti-poodle {
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
 .mascot-shadow {
   position: absolute;
   bottom: 1px;

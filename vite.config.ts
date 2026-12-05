@@ -96,6 +96,8 @@ export default defineConfig(({ mode }) => {
       target: "es2020",
       // בגרסת ה-Artifact תיקיית public (manifest, אייקונים) לא נדרשת
       copyPublicDir: !artifact,
+      // בגרסת ה-Artifact נשלח רק קובץ ה-JS, אז תמונות (הקמע) מוטמעות בתוכו
+      ...(artifact ? { assetsInlineLimit: () => true } : {}),
     },
   };
 });
