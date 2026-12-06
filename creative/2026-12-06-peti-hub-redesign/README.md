@@ -27,3 +27,13 @@ and a 390x844 hub screen per direction. The dog is the 60 fps loop's first frame
 - **C · Soft Tints** — off-white, one pastel per area, Assistant bold.
 Board: `sheets/hub-directions.png`. Fixed before showing: hints wrapped to 2–3 lines and "+0.1" flipped
 in RTL → hints shortened to one line, bubbles 100 → 108 px.
+
+## Decision (owner): light mode = C, dark mode = A
+## Stage 3a — design system in Figma (page "Design system · Light C / Dark A")
+- Variable collection **Peti**, modes **Light** (C) and **Dark** (A), 37 variables: bg, surface, surface-2, glass, ink, ink-2,
+  hairline, accent, cta, cta-ink, glow, bubble-stroke, good/good-bg, warn/warn-bg, area/{day,weight,health,school,vet,out}/{tint,ink},
+  space/4–32, radius/sm–lg. Dark keeps A's single teal for every area; light gives each area its own pastel and ink.
+- One font for both modes: **Heebo**. Text styles: Display 32 Bold, Title 20 SemiBold, Headline 16 SemiBold, Body 15,
+  Label 13 Medium, Caption 11, Button 15 SemiBold.
+- Components bound to the variables: Bubble (Title, Hint, Icon), Button/Primary (Label, Show icon), Chip/Status, Row/Treatment, icons.
+- Screens: Hub and Medical file (the pattern for every inner area page), each in Light and Dark: `sheets/design-system-screens.png`.
