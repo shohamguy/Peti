@@ -37,3 +37,11 @@ in RTL → hints shortened to one line, bubbles 100 → 108 px.
   Label 13 Medium, Caption 11, Button 15 SemiBold.
 - Components bound to the variables: Bubble (Title, Hint, Icon), Button/Primary (Label, Show icon), Chip/Status, Row/Treatment, icons.
 - Screens: Hub and Medical file (the pattern for every inner area page), each in Light and Dark: `sheets/design-system-screens.png`.
+
+## Implementation in code (2026-12-06)
+
+- Tokens in `src/styles.css` match the Figma collection: Light = C, Dark = A. Font Heebo. Removed the hard shadows, thick outlines and paw background.
+- `src/screens/Hub.tsx` is the default screen (`#` with no hash). Six bubbles with live hints from the store, the Peti dog in the centre, and a "quick log" CTA.
+- Routes (`src/lib/nav.ts`): today, journal, growth, health, tricks, vet, out. BottomNav was removed; inner pages get a `TopBar` with a back button to the hub.
+- `src/screens/Vet.tsx` and `src/screens/Outings.tsx` use OpenStreetMap (Overpass): vet clinics within 8 km, and dog parks within 6 km plus parks within 1.5 km. Location is requested only on tap.
+- The today page: the cartoon night scene was replaced with a quiet mood card.

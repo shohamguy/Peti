@@ -1,9 +1,8 @@
 import { AnimatePresence, motion } from "framer-motion";
-import { useEffect, useMemo, useRef, useState } from "react";
-import type { Tab } from "../components/BottomNav";
+import { useEffect, useMemo, useRef } from "react";
+import type { Route } from "../lib/nav";
 import { Icon } from "../components/Icons";
 import { InstallBanner } from "../components/Install";
-import Mascot from "../components/Mascot";
 import TopBar from "../components/TopBar";
 import { ConfirmButton, SectionHead } from "../components/ui";
 import { kgFmt } from "../components/WeightChart";
@@ -14,13 +13,6 @@ import { ACHIEVEMENTS, activeDays, computeMood, doneKey, happiness, moodLabel, m
 import { logsForDay, useActiveDog, useApp } from "../lib/store";
 import type { LogType } from "../lib/types";
 import { useNow, useUI } from "../lib/ui";
-
-function phaseOf(h: number) {
-  if (h >= 6 && h < 11) return "morning";
-  if (h >= 11 && h < 17) return "day";
-  if (h >= 17 && h < 20) return "evening";
-  return "night";
-}
 
 const QUICK: LogType[] = ["meal", "walk", "pee", "poop"];
 
@@ -36,7 +28,7 @@ export function quickLog(type: LogType) {
     });
 }
 
-export default function Home({ go }: { go: (t: Tab) => void }) {
+export default function Home({ go }: { go: (t: Route) => void }) {
   const dog = useActiveDog()!;
   const logs = useApp((s) => s.logs);
   const taskDone = useApp((s) => s.taskDone);
@@ -62,11 +54,8 @@ export default function Home({ go }: { go: (t: Tab) => void }) {
     activeToday: todayLogs.some((l) => l.type === "walk" || l.type === "play" || l.type === "train"),
   });
   const lines = moodLines(mood, g);
-  const [petLine, setPetLine] = useState<string | null>(null);
-  const petTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
-  const line = petLine ?? lines[(now.getDate() + now.getHours()) % lines.length];
+  const line = lines[(now.getDate() + now.getHours()) % lines.length];
   const happy = happiness(mood, doneCount, total);
-  const phase = phaseOf(now.getHours());
 
   const st = useMemo(() => streak(activeDays({ logs, taskDone }, dog.id), day), [logs, taskDone, dog.id, day]);
   const myWeights = weights.filter((w) => w.dogId === dog.id).sort((a, b) => a.date.localeCompare(b.date));
@@ -94,16 +83,9 @@ export default function Home({ go }: { go: (t: Tab) => void }) {
     }
   }, [anniversaries]);
 
-  const pet = () => {
-    const opts = ["הב הב! 🐾", "עוד ליטוף!", `אני ${g("אוהב", "אוהבת")} אתכם!`, "כיף לי איתכם!", `גררר... סתם, אני ${g("מתלהב", "מתלהבת")} 😄`];
-    setPetLine(opts[Math.floor(Math.random() * opts.length)]);
-    clearTimeout(petTimer.current);
-    petTimer.current = setTimeout(() => setPetLine(null), 1800);
-  };
-
   return (
     <div className="screen home">
-      <TopBar />
+      <TopBar title="היום" />
       <InstallBanner />
 
       {dog.demo && (
@@ -120,37 +102,12 @@ export default function Home({ go }: { go: (t: Tab) => void }) {
         </div>
       )}
 
-      <section className={`scene scene-${phase}`} aria-label={`${dog.name} ${moodLabel(mood, g)}`}>
-        <div className="scene-sky" aria-hidden="true">
-          {phase === "night" ? (
-            <>
-              <span className="moon" />
-              {Array.from({ length: 14 }, (_, i) => (
-                <span key={i} className="star" style={{ insetInlineStart: `${(i * 37) % 96}%`, top: `${(i * 23) % 52}%`, animationDelay: `${(i % 5) * 0.6}s` }} />
-              ))}
-            </>
-          ) : (
-            <span className="sun" />
-          )}
-          <span className="cloud c1" />
-          <span className="cloud c2" />
-        </div>
-        <div className="scene-hill" aria-hidden="true" />
-        <div className="scene-ball" aria-hidden="true" />
-        <div className="scene-dog">
-          <Mascot coat={dog.coat} pattern={dog.pattern} mood={mood} size={168} interactive label={`ללטף את ${dog.name}`} onPet={pet} />
-        </div>
+      <section className="card today-hero area-day" aria-label={`${dog.name} ${moodLabel(mood, g)}`}>
+        <span className="today-eyebrow">{moodLabel(mood, g)}</span>
         <AnimatePresence mode="wait">
-          <motion.div
-            key={line}
-            className="bubble"
-            initial={{ opacity: 0, scale: 0.6, y: 12 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.85 }}
-            transition={{ type: "spring", stiffness: 420, damping: 22 }}
-          >
+          <motion.p key={line} className="today-line" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.18 }}>
             {line}
-          </motion.div>
+          </motion.p>
         </AnimatePresence>
       </section>
 

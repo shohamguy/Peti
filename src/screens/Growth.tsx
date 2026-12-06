@@ -160,7 +160,7 @@ export default function Growth() {
 
   return (
     <div className="screen growth">
-      <TopBar title="גדילה" />
+      <TopBar title="על המשקל" />
 
       <section className="card age-card">
         {dog.birth ? (

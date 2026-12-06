@@ -30,7 +30,7 @@ export default function Tricks() {
 
   return (
     <div className="screen tricks">
-      <TopBar title="טריקים" />
+      <TopBar title="בית הספר" />
 
       <section className="card tricks-head">
         <ProgressRing value={tricks.length ? mastered / tricks.length : 0} size={84} stroke={9} label={`${mastered} מתוך ${tricks.length}`}>

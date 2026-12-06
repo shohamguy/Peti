@@ -60,7 +60,7 @@ export default function Health() {
 
   return (
     <div className="screen health">
-      <TopBar title="בריאות" />
+      <TopBar title="תיק רפואי" />
 
       <motion.section className={late ? "status-card bad" : soon ? "status-card warn" : "status-card good"} initial={{ scale: 0.96, opacity: 0 }} animate={{ scale: 1, opacity: 1 }}>
         <span className="status-icon" aria-hidden="true">

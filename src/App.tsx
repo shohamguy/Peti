@@ -1,11 +1,10 @@
 import { AnimatePresence, MotionConfig, motion } from "framer-motion";
-import { useEffect, useState } from "react";
-import BottomNav, { TABS, type Tab } from "./components/BottomNav";
+import { useEffect } from "react";
 import FxLayer from "./components/FxLayer";
 import { Paw } from "./components/Icons";
 import Mascot from "./components/Mascot";
 import { boot } from "./lib/boot";
-import { daysBetween, today } from "./lib/dates";
+import { go, useRoute } from "./lib/nav";
 import { IS_ARTIFACT } from "./lib/persist";
 import { useActiveDog, useApp } from "./lib/store";
 import { useUI } from "./lib/ui";
@@ -14,15 +13,12 @@ import DogSheet from "./screens/DogSheet";
 import Growth from "./screens/Growth";
 import Health from "./screens/Health";
 import Home from "./screens/Home";
+import Hub from "./screens/Hub";
 import Journal from "./screens/Journal";
 import Onboarding from "./screens/Onboarding";
+import Outings from "./screens/Outings";
 import Tricks from "./screens/Tricks";
-
-const VALID = new Set<string>(TABS.map((t) => t.id));
-const readHash = (): Tab => {
-  const h = location.hash.slice(1);
-  return (VALID.has(h) ? h : "home") as Tab;
-};
+import Vet from "./screens/Vet";
 
 function Splash() {
   return (
@@ -63,16 +59,9 @@ export default function App() {
   const loadError = useApp((s) => s.loadError);
   const hasDogs = useApp((s) => s.dogs.length > 0);
   const theme = useApp((s) => s.theme);
-  const health = useApp((s) => s.health);
   const dog = useActiveDog();
   const { sheet, openSheet, onboarding, endOnboarding } = useUI();
-  const [tab, setTab] = useState<Tab>(readHash);
-
-  useEffect(() => {
-    const onHash = () => setTab(readHash());
-    window.addEventListener("hashchange", onHash);
-    return () => window.removeEventListener("hashchange", onHash);
-  }, []);
+  const tab = useRoute();
 
   useEffect(() => {
     if (IS_ARTIFACT) return;
@@ -80,19 +69,6 @@ export default function App() {
     if (theme === "auto") el.removeAttribute("data-theme");
     else el.setAttribute("data-theme", theme);
   }, [theme]);
-
-  const go = (t: Tab) => {
-    if (t === tab) {
-      window.scrollTo({ top: 0, behavior: "smooth" });
-      return;
-    }
-    location.hash = t;
-    setTab(t);
-    window.scrollTo(0, 0);
-  };
-
-  const t = today();
-  const lateHealth = dog ? health.filter((h) => h.dogId === dog.id && h.due && daysBetween(t, h.due) < 0).length : 0;
 
   let body;
   if (loadError) body = <LoadError />;
@@ -103,20 +79,28 @@ export default function App() {
         mode={hasDogs ? "add" : "first"}
         onDone={() => {
           endOnboarding();
-          setTab("home");
-          location.hash = "home";
+          go("hub");
         }}
       />
     );
   else {
-    const screen =
-      tab === "journal" ? <Journal /> : tab === "growth" ? <Growth /> : tab === "health" ? <Health /> : tab === "tricks" ? <Tricks /> : <Home go={go} />;
+    const screens = {
+      hub: <Hub />,
+      today: <Home go={go} />,
+      journal: <Journal />,
+      growth: <Growth />,
+      health: <Health />,
+      tricks: <Tricks />,
+      vet: <Vet />,
+      out: <Outings />,
+    };
+    const screen = screens[tab];
     body = (
       <>
         <AnimatePresence mode="wait" initial={false}>
           <motion.main
             key={tab + (dog?.id ?? "")}
-            className="main"
+            className={tab === "hub" ? "main main-hub" : "main"}
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
@@ -125,7 +109,6 @@ export default function App() {
             {screen}
           </motion.main>
         </AnimatePresence>
-        <BottomNav tab={tab} onChange={go} alerts={{ health: lateHealth }} />
         <DogSheet open={sheet === "dog"} onClose={() => openSheet(null)} />
         <BadgesSheet open={sheet === "badges"} onClose={() => openSheet(null)} />
       </>

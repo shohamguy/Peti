@@ -19,7 +19,7 @@ const page = `<title>Peti</title>
 <!-- Peti: נבנה מהקוד ב-GitHub (shohamguy/Peti) עם npm run build:artifact. עורכים שם, לא כאן. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500..700&family=Rubik:wght@400..600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@300..700&display=swap">
 <style>${styles}</style>
 <div id="root"></div>
 <script type="module" src="${js}"></script>
